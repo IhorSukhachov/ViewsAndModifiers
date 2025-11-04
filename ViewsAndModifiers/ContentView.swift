@@ -8,19 +8,17 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var useRedText = false
+
     var body: some View {
-        Button("Click me") {
-            print(type(of: self.body))
-        }.padding()
-            .background(.red)
-            .padding()
-            .background(.blue)
-            .padding()
-            .background(.green)
-            .padding()
-            .background(.black)
+        Button("Hello World") {
+            // flip the Boolean between true and false
+            useRedText.toggle()
+        }
+        .foregroundStyle(useRedText ? .red : .blue)
     }
 }
+
 
 #Preview {
     ContentView()
