@@ -14,11 +14,22 @@ struct CapsuleText: View {
         Text(text)
             .font(.largeTitle)
             .padding()
-            .foregroundStyle(.white)
+        //    .foregroundStyle(.white)
             .background(.blue)
             .clipShape(.capsule)
     }
 }
+struct Title: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .font(.largeTitle)
+            .foregroundStyle(.white)
+            .padding()
+            .background(.blue)
+            .clipShape(.rect(cornerRadius: 10))
+    }
+}
+
 struct ContentView: View {
     var body: some View {
         VStack(spacing: 10) {
@@ -36,8 +47,9 @@ struct ContentView: View {
                 .background(.blue)
                 .clipShape(.capsule) */
             
-            CapsuleText(text: "First")
+            CapsuleText(text: "First").foregroundStyle(.yellow)
             CapsuleText(text: "Second")
+            Text("Hello there").modifier(Title())
                 }
             }
         }
