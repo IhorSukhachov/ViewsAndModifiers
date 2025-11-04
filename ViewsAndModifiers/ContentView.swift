@@ -16,6 +16,13 @@ struct ContentView: View {
             useRedText.toggle()
         }
         .foregroundStyle(useRedText ? .red : .blue)
+        VStack {
+            Text("some text")
+            Text("some text")
+            Text("some text")
+            Text("some text")
+            Text("some text")
+        }.font(.largeTitle)
     }
 }
 
