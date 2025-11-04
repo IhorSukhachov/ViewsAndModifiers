@@ -17,7 +17,7 @@ struct ContentView: View {
         }
         .foregroundStyle(useRedText ? .red : .blue)
         VStack {
-            Text("some text")
+            Text("some text").font(.headline)
             Text("some text")
             Text("some text")
             Text("some text")
