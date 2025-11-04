@@ -17,6 +17,12 @@ struct ContentView: View {
         }
         .frame(maxWidth: .infinity, maxHeight:.infinity)
         .background(.yellow)
+        
+        Button("Click me") {
+            //do nothing
+        }  .background(.red)
+            .frame(width: 200, height: 200)
+          
        
     }
 }
