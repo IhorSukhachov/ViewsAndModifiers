@@ -7,24 +7,42 @@
 
 import SwiftUI
 
-struct ContentView: View {
-    @State private var useRedText = false
+struct CapsuleText: View {
+    var text: String
 
     var body: some View {
-        Button("Hello World") {
-            // flip the Boolean between true and false
-            useRedText.toggle()
-        }
-        .foregroundStyle(useRedText ? .red : .blue)
-        VStack {
-            Text("some text").font(.headline)
-            Text("some text")
-            Text("some text")
-            Text("some text")
-            Text("some text")
-        }.font(.largeTitle)
+        Text(text)
+            .font(.largeTitle)
+            .padding()
+            .foregroundStyle(.white)
+            .background(.blue)
+            .clipShape(.capsule)
     }
 }
+struct ContentView: View {
+    var body: some View {
+        VStack(spacing: 10) {
+    /*        Text("First")
+                .font(.largeTitle)
+                .padding()
+                .foregroundStyle(.white)
+                .background(.blue)
+                .clipShape(.capsule)
+
+            Text("Second")
+                .font(.largeTitle)
+                .padding()
+                .foregroundStyle(.white)
+                .background(.blue)
+                .clipShape(.capsule) */
+            
+            CapsuleText(text: "First")
+            CapsuleText(text: "Second")
+                }
+            }
+        }
+    
+
 
 
 #Preview {
